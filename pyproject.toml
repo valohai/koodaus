@@ -8,13 +8,13 @@ dynamic = ["version"]
 description = "Encoding/decoding library for Python"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.7"
+requires-python = ">=3.10"
 authors = [
     { name = "Valohai", email = "info@valohai.com" },
 ]
 
-[project.optional-dependencies]
-test = [
+[dependency-groups]
+dev = [
     "pytest",
     "pytest-cov",
 ]
@@ -31,9 +31,11 @@ include = [
 ]
 
 [tool.ruff]
-ignore = []
 line-length = 79
-select = [
+
+[tool.ruff.lint]
+ignore = []
+extend-select = [
     "C",
     "E",
     "F",
@@ -41,12 +43,8 @@ select = [
     "W",
 ]
 
-[tool.ruff.mccabe]
+[tool.ruff.lint.mccabe]
 max-complexity = 10
 
 [tool.pytest.ini_options]
 norecursedirs = [".git", "venv*", ".tox"]
-
-[tool.isort]
-profile = "black"
-multi_line_output = 3
